@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CyberShield Scanner</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── SESSION BAR ── -->
+<div class="sbar-wrap" id="sbarWrap" style="display:none">
+  <div class="sbar-inner">
+    <div class="sbar-left">
+      <div class="sbar-avatar" id="sbarAv">U</div>
+      <span class="sbar-name" id="sbarName">User</span>
+    </div>
+    <div class="sbar-links">
+      <a href="#instagram" class="sbar-pill">📸 IG Analyzer</a>
+      <a href="#vault" class="sbar-pill">🗃️ Evidence Vault</a>
+    </div>
+    <button class="sbar-logout" onclick="csLogout()">Sign out</button>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon">🛡️</div>
+      <span class="nav-logo-text">Cyber<em>Shield</em></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#scanner">Scanner</a></li>
+      <li><a href="#links">Links</a></li>
+      <li><a href="#profile">Profiles</a></li>
+      <li><a href="#score">Score</a></li>
+      <li><a href="#instagram">IG Analyzer</a></li>
+      <li><a href="#vault">Vault</a></li>
+      <li><a href="#emergency">Help</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-icon-btn" id="langBtn" title="Toggle Language">EN</button>
+      <button class="nav-icon-btn" id="themeBtn" title="Toggle Theme">☀️</button>
+      <button class="nav-icon-btn nav-menu-btn" id="menuBtn">☰</button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#scanner" onclick="closeMobile()">Scanner</a>
+    <a href="#links" onclick="closeMobile()">Link Checker</a>
+    <a href="#profile" onclick="closeMobile()">Profile Detector</a>
+    <a href="#score" onclick="closeMobile()">Safety Score</a>
+    <a href="#instagram" onclick="closeMobile()">IG Analyzer</a>
+    <a href="#vault" onclick="closeMobile()">Evidence Vault</a>
+    <a href="#emergency" onclick="closeMobile()">Emergency Help</a>
+  </div>
+</nav>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <span class="ticker-badge">● LIVE</span>
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <canvas id="particles"></canvas>
+  <div class="hero-orbs">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  </div>
+  <div class="hero-body">
+    <div class="hero-chip">AI-Powered Cyber Safety</div>
+    <h1 class="hero-h1">
+      Detect threats<br/>
+      <span class="hero-accent">before they reach you</span>
+    </h1>
+    <p class="hero-p" data-en="Scan messages, links, and profiles instantly. Built for women's digital safety." data-ta="செய்திகள், இணைப்புகள் மற்றும் சுயவிவரங்களை உடனடியாக ஸ்கேன் செய்யுங்கள்.">
+      Scan messages, links, and profiles instantly. Built for women's digital safety.
+    </p>
+    <div class="hero-scan">
+      <div class="hscan-wrap">
+        <textarea id="heroInput" class="hscan-ta" placeholder="Paste a message, link, or describe a situation…" rows="3"></textarea>
+        <button class="mic-btn" id="voiceBtn" title="Voice Input">🎙️</button>
+      </div>
+      <button class="btn-primary" onclick="quickScan()">🔍 Scan Now</button>
+    </div>
+    <div id="heroResult" class="result-box" style="display:none"></div>
+    <div class="hero-chips">
+      <button class="hero-chip-btn" onclick="scrollTo('#scanner')">💬 Scan Message</button>
+      <button class="hero-chip-btn" onclick="scrollTo('#links')">🔗 Check Link</button>
+      <button class="hero-chip-btn" onclick="scrollTo('#profile')">👤 Fake Profile</button>
+      <button class="hero-chip-btn" onclick="scrollTo('#instagram')">📸 IG Analyzer</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCANNER ── -->
+<section class="section" id="scanner">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Threat Detection</div>
+      <h2 class="sec-title" data-en="Message Scanner" data-ta="செய்தி ஸ்கேனர்">Message Scanner</h2>
+      <p class="sec-sub" data-en="Paste any suspicious message to detect scams, harassment, and phishing attempts." data-ta="மோசடிகள், துன்புறுத்தல்கள் மற்றும் ஃபிஷிங் முயற்சிகளை கண்டறிய சந்தேகமான செய்தியை ஒட்டவும்.">Paste any suspicious message to detect scams, harassment, and phishing attempts.</p>
+    </div>
+    <div class="card">
+      <textarea id="scanInput" class="textarea" placeholder="Paste the suspicious message here…" rows="5"></textarea>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="scanMessage()">🔍 Scan Message</button>
+        <button class="btn-ghost" onclick="clearField('scanInput','scanResult')">Clear</button>
+      </div>
+      <div id="scanResult" class="result-box" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LINK CHECKER ── -->
+<section class="section alt" id="links">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">URL Safety</div>
+      <h2 class="sec-title" data-en="Link Checker" data-ta="இணைப்பு சரிபார்ப்பாளர்">Link Checker</h2>
+      <p class="sec-sub" data-en="Verify any URL before clicking. Don't fall for phishing traps." data-ta="கிளிக் செய்வதற்கு முன் எந்த URL ஐயும் சரிபாருங்கள்.">Verify any URL before clicking. Don't fall for phishing traps.</p>
+    </div>
+    <div class="card">
+      <input type="text" id="linkInput" class="input-field" placeholder="https://suspicious-link.com/…"/>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkLink()">🔗 Check Link</button>
+        <button class="btn-ghost" onclick="clearField('linkInput','linkResult')">Clear</button>
+      </div>
+      <div id="linkResult" class="result-box" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAKE PROFILE ── -->
+<section class="section" id="profile">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Identity Verification</div>
+      <h2 class="sec-title" data-en="Fake Profile Detector" data-ta="போலி சுயவிவர கண்டுபிடிப்பான்">Fake Profile Detector</h2>
+      <p class="sec-sub" data-en="Identify suspicious social media accounts before accepting requests." data-ta="கோரிக்கைகளை ஏற்கும் முன் சந்தேகமான கணக்குகளை அடையாளம் காணுங்கள்.">Identify suspicious social media accounts before accepting requests.</p>
+    </div>
+    <div class="card">
+      <div class="grid-2">
+        <input type="text" id="profileUsername" class="input-field" placeholder="Username / Profile name"/>
+        <input type="number" id="profileFollowers" class="input-field" placeholder="Followers count" min="0"/>
+        <input type="number" id="profilePosts" class="input-field" placeholder="Number of posts" min="0"/>
+      </div>
+      <div class="checks-grid">
+        <label class="check"><input type="checkbox" id="chkNoPic"/> No profile picture</label>
+        <label class="check"><input type="checkbox" id="chkNewAcc"/> Account created recently</label>
+        <label class="check"><input type="checkbox" id="chkSuspBio"/> Suspicious or empty bio</label>
+        <label class="check"><input type="checkbox" id="chkPrivMsg"/> Sent private message first</label>
+        <label class="check"><input type="checkbox" id="chkNoHistory"/> No real post history</label>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="detectFakeProfile()">👤 Analyse Profile</button>
+        <button class="btn-ghost" onclick="resetProfile()">Clear</button>
+      </div>
+      <div id="profileResult" class="result-box" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAFETY SCORE ── -->
+<section class="section alt" id="score">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Self Assessment</div>
+      <h2 class="sec-title" data-en="Cyber Safety Score" data-ta="சைபர் பாதுகாப்பு மதிப்பெண்">Cyber Safety Score</h2>
+      <p class="sec-sub" data-en="Answer 7 quick questions to get your personal online safety rating." data-ta="உங்கள் தனிப்பட்ட பாதுகாப்பு மதிப்பீட்டைப் பெற கேள்விகளுக்கு பதிலளிக்கவும்.">Answer 7 quick questions to get your personal online safety rating.</p>
+    </div>
+    <div class="card quiz-card">
+      <div id="quizQuestions">
+        <div class="quiz-q" data-weight="20">
+          <p data-en="1. Do you use strong, unique passwords for each account?" data-ta="1. ஒவ்வொரு கணக்கிற்கும் வலிமையான கடவுச்சொற்களை பயன்படுத்துகிறீர்களா?">1. Do you use strong, unique passwords for each account?</p>
+          <div class="quiz-opts">
+            <label class="radio-opt"><input type="radio" name="q1" value="yes"/>Yes</label>
+            <label class="radio-opt"><input type="radio" name="q1" value="no"/>No</label>
+            <label class="radio-opt"><input type="radio" name="q1" value="sometimes"/>Sometimes</label>
+          </div>
+        </div>
+        <div class="quiz-q" data-weight="15">
+          <p data-en="2. Is your social media account set to private?" data-ta="2. உங்கள் சமூக ஊடக கணக்கு தனியார் அமைப்பில் உள்ளதா?">2. Is your social media account set to private?</p>
+          <div class="quiz-opts">
+            <label class="radio-opt"><input type="radio" name="q2" value="yes"/>Yes</label>
+            <label class="radio-opt"><input type="radio" name="q2" value="no"/>No</label>
+            <label class="radio-opt"><input type="radio" name="q2" value="sometimes"/>Sometimes</label>
+          </div>
+        </div>
+        <div class="quiz-q" data-weight="15">
+          <p data-en="3. Do you verify links before clicking them?" data-ta="3. கிளிக் செய்வதற்கு முன் இணைப்புகளை சரிபார்க்கிறீர்களா?">3. Do you verify links before clicking them?</p>
+          <div class="quiz-opts">
+            <label class="radio-opt"><input type="radio" name="q3" value="yes"/>Yes</label>
+            <label class="radio-opt"><input type="radio" name="q3" value="no"/>No</label>
+            <label class="radio-opt"><input type="radio" name="q3" value="sometimes"/>Sometimes</label>
+          </div>
+        </div>
+        <div class="quiz-q" data-weight="15">
+          <p data-en="4. Do you use two-factor authentication (2FA)?" data-ta="4. இரு-காரணி அங்கீகாரம் (2FA) பயன்படுத்துகிறீர்களா?">4. Do you use two-factor authentication (2FA)?</p>
+          <div class="quiz-opts">
+            <label class="radio-opt"><input type="radio" name="q4" value="yes"/>Yes</label>
+            <label class="radio-opt"><input type="radio" name="q4" value="no"/>No</label>
+            <label class="radio-opt"><input type="radio" name="q4" value="sometimes"/>Sometimes</label>
+          </div>
+        </div>
+        <div class="quiz-q" data-weight="15">
+          <p data-en="5. Do you share personal info (address, phone) publicly online?" data-ta="5. தனிப்பட்ட தகவலை பொதுவில் பகிர்கிறீர்களா?">5. Do you share personal info (address, phone) publicly online?</p>
+          <div class="quiz-opts">
+            <label class="radio-opt"><input type="radio" name="q5" value="no"/>No (safe)</label>
+            <label class="radio-opt"><input type="radio" name="q5" value="yes"/>Yes</label>
+            <label class="radio-opt"><input type="radio" name="q5" value="sometimes"/>Sometimes</label>
+          </div>
+        </div>
+        <div class="quiz-q" data-weight="10">
+          <p data-en="6. Do you accept friend requests from strangers?" data-ta="6. அந்நியர்களிடம் இருந்து நட்பு கோரிக்கைகளை ஏற்கிறீர்களா?">6. Do you accept friend requests from strangers?</p>
+          <div class="quiz-opts">
+            <label class="radio-opt"><input type="radio" name="q6" value="no"/>No (safe)</label>
+            <label class="radio-opt"><input type="radio" name="q6" value="yes"/>Yes</label>
+            <label class="radio-opt"><input type="radio" name="q6" value="sometimes"/>Sometimes</label>
+          </div>
+        </div>
+        <div class="quiz-q" data-weight="10">
+          <p data-en="7. Do you know how to report cybercrime in India?" data-ta="7. இந்தியாவில் சைபர் குற்றத்தை எவ்வாறு புகார் செய்வது என்று தெரியுமா?">7. Do you know how to report cybercrime in India?</p>
+          <div class="quiz-opts">
+            <label class="radio-opt"><input type="radio" name="q7" value="yes"/>Yes</label>
+            <label class="radio-opt"><input type="radio" name="q7" value="no"/>No</label>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="calcScore()">⭐ Get My Score</button>
+        <button class="btn-ghost" onclick="resetQuiz()">Reset</button>
+      </div>
+      <div id="scoreResult" class="score-result" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INSTAGRAM ANALYZER ── -->
+<section class="section" id="instagram">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">AI Profile Analysis</div>
+      <h2 class="sec-title">Instagram Analyzer</h2>
+      <p class="sec-sub">Enter any Instagram username. Our AI analyses the profile data you provide and gives a suspicion verdict.</p>
+    </div>
+
+    <!-- Locked state -->
+    <div class="card lock-card" id="igLock" style="display:none">
+      <div class="lock-icon">🔐</div>
+      <p class="lock-msg">Sign in to use the Instagram Analyzer</p>
+      <a href="login.html" class="btn-primary" style="display:inline-block;width:auto">Sign In</a>
+    </div>
+
+    <!-- Analyzer card -->
+    <div class="card" id="igCard">
+      <div class="ig-row">
+        <span class="ig-at">@</span>
+        <input type="text" id="igUser" class="input-field" placeholder="Enter Instagram username"/>
+        <button class="btn-teal" onclick="openIG()">View Profile ↗</button>
+      </div>
+      <div class="grid-4">
+        <div class="labeled-field">
+          <label>Followers</label>
+          <input type="number" id="igF" class="input-field" placeholder="e.g. 42" min="0"/>
+        </div>
+        <div class="labeled-field">
+          <label>Following</label>
+          <input type="number" id="igFg" class="input-field" placeholder="e.g. 890" min="0"/>
+        </div>
+        <div class="labeled-field">
+          <label>Posts</label>
+          <input type="number" id="igP" class="input-field" placeholder="e.g. 3" min="0"/>
+        </div>
+        <div class="labeled-field">
+          <label>Account Age</label>
+          <select id="igAge" class="input-field">
+            <option value="">Select…</option>
+            <option value="new">Under 1 month</option>
+            <option value="recent">1–6 months</option>
+            <option value="old">6mo – 2 years</option>
+            <option value="established">2+ years</option>
+          </select>
+        </div>
+      </div>
+      <div class="flag-label">🚩 Check any red flags you see on the profile:</div>
+      <div class="flags-grid">
+        <label class="flag-item"><input type="checkbox" id="igf1"/> No profile photo</label>
+        <label class="flag-item"><input type="checkbox" id="igf2"/> Stock / model photo</label>
+        <label class="flag-item"><input type="checkbox" id="igf3"/> Asked for money / gift cards</label>
+        <label class="flag-item"><input type="checkbox" id="igf4"/> Asked for personal photos</label>
+        <label class="flag-item"><input type="checkbox" id="igf5"/> Love bombing / flattery</label>
+        <label class="flag-item"><input type="checkbox" id="igf6"/> Claims to be abroad (army, doctor…)</label>
+        <label class="flag-item"><input type="checkbox" id="igf7"/> Sent unsolicited DM first</label>
+        <label class="flag-item"><input type="checkbox" id="igf8"/> Bio links to another platform</label>
+        <label class="flag-item"><input type="checkbox" id="igf9"/> Posts look reposted / stolen</label>
+        <label class="flag-item"><input type="checkbox" id="igf10"/> Username has many numbers</label>
+      </div>
+      <div class="labeled-field" style="margin-top:4px">
+        <label>Paste any message they sent you <span style="font-weight:400;font-style:italic">(optional — improves accuracy)</span></label>
+        <textarea id="igMsg" class="textarea" rows="3" placeholder="e.g. Hi dear, you look so beautiful, I am a US Army general, can we be friends…"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="analyzeIG()">🤖 AI Analyse</button>
+        <button class="btn-ghost" onclick="resetIG()">Clear</button>
+      </div>
+      <div id="igResult" class="result-box" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EVIDENCE VAULT ── -->
+<section class="section alt" id="vault">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Secure Storage</div>
+      <h2 class="sec-title">Evidence Vault</h2>
+      <p class="sec-sub">Save proof of any cyber incident in one tap. Export instantly for police complaints.</p>
+    </div>
+
+    <div class="card lock-card" id="evLock" style="display:none">
+      <div class="lock-icon">🔐</div>
+      <p class="lock-msg">Sign in to access your private Evidence Vault</p>
+      <a href="login.html" class="btn-primary" style="display:inline-block;width:auto">Sign In</a>
+    </div>
+
+    <div id="vaultWrap">
+      <div class="card" style="margin-bottom:20px">
+        <h3 class="card-sub-title">⚡ Save New Evidence</h3>
+        <div class="grid-2" style="margin-bottom:12px">
+          <select id="evType" class="input-field">
+            <option value="">— Crime Type —</option>
+            <option>Scam / Fraud</option>
+            <option>Harassment</option>
+            <option>Phishing</option>
+            <option>Blackmail</option>
+            <option>Fake Profile</option>
+            <option>Stalking</option>
+            <option>Other</option>
+          </select>
+          <input type="text" id="evPlat" class="input-field" placeholder="Platform (e.g. Instagram)"/>
+        </div>
+        <textarea id="evContent" class="textarea" rows="3" placeholder="Paste message / URL / describe what happened…"></textarea>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="saveEv()">💾 Save Evidence</button>
+          <button class="btn-ghost" onclick="exportEv()">📤 Export All</button>
+          <button class="btn-ghost danger" onclick="clearAllEv()">🗑️ Clear All</button>
+        </div>
+      </div>
+      <div id="evList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EMERGENCY HELP ── -->
+<section class="section" id="emergency">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Immediate Action</div>
+      <h2 class="sec-title emergency-title" data-en="🆘 Emergency Help" data-ta="🆘 அவசர உதவி">🆘 Emergency Help</h2>
+      <p class="sec-sub" data-en="Pick your situation — get step-by-step guidance right now." data-ta="உங்கள் நிலைமையை தேர்வு செய்யுங்கள்.">Pick your situation — get step-by-step guidance right now.</p>
+    </div>
+    <div class="emerg-grid">
+      <button class="emerg-btn" data-type="harass" onclick="showEmerg('harass')">
+        <span class="emerg-ico">😰</span>
+        <span>I'm being harassed</span>
+      </button>
+      <button class="emerg-btn" data-type="link" onclick="showEmerg('link')">
+        <span class="emerg-ico">🔗</span>
+        <span>I clicked a suspicious link</span>
+      </button>
+      <button class="emerg-btn" data-type="blackmail" onclick="showEmerg('blackmail')">
+        <span class="emerg-ico">🚨</span>
+        <span>I'm being blackmailed</span>
+      </button>
+    </div>
+    <div id="emergResult" class="emerg-steps" style="display:none"></div>
+    <div class="helpline-card card">
+      <h3 class="card-sub-title">📞 Important Helplines — India</h3>
+      <div class="helpline-grid">
+        <div class="helpline-item"><strong>1930</strong><span>Cyber Crime Helpline</span></div>
+        <div class="helpline-item"><strong>181</strong><span>Women Helpline</span></div>
+        <div class="helpline-item"><strong>100</strong><span>Police Emergency</span></div>
+        <div class="helpline-item"><strong>1091</strong><span>Women Safety</span></div>
+      </div>
+      <a href="https://cybercrime.gov.in" target="_blank" class="btn-primary" style="display:inline-block;width:auto;margin-top:4px">File Online Complaint →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPLAINT ── -->
+<section class="section alt" id="complaint">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">Legal Tool</div>
+      <h2 class="sec-title" data-en="Complaint Generator" data-ta="புகார் உருவாக்கி">Complaint Generator</h2>
+      <p class="sec-sub" data-en="Generate a ready-to-submit formal complaint in seconds." data-ta="சில நொடிகளில் சமர்ப்பிக்கத் தயாரான முறையான புகாரை உருவாக்குங்கள்.">Generate a ready-to-submit formal complaint in seconds.</p>
+    </div>
+    <div class="card">
+      <div class="grid-2">
+        <div class="labeled-field">
+          <label>Your Name (optional)</label>
+          <input type="text" id="cName" class="input-field" placeholder="e.g. Priya S."/>
+        </div>
+        <div class="labeled-field">
+          <label>Date of Incident</label>
+          <input type="date" id="cDate" class="input-field"/>
+        </div>
+        <div class="labeled-field">
+          <label>Type of Cybercrime</label>
+          <select id="cType" class="input-field">
+            <option value="">— Select —</option>
+            <option>Online Harassment</option>
+            <option>Cyber Stalking</option>
+            <option>Blackmail / Sextortion</option>
+            <option>Phishing / Scam</option>
+            <option>Fake Profile</option>
+            <option>Morphed Images</option>
+            <option>Online Fraud</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="labeled-field">
+          <label>Platform / Website</label>
+          <input type="text" id="cPlatform" class="input-field" placeholder="e.g. Instagram, WhatsApp"/>
+        </div>
+      </div>
+      <div class="labeled-field">
+        <label>Describe the Incident</label>
+        <textarea id="cDesc" class="textarea" rows="4" placeholder="Describe what happened in detail…"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="generateComplaint()">📄 Generate Complaint</button>
+        <button class="btn-ghost" onclick="resetComplaint()">Clear</button>
+      </div>
+      <div id="complaintOutput" style="display:none">
+        <pre id="complaintText" class="complaint-pre"></pre>
+        <button class="btn-ghost" onclick="copyComplaint()">📋 Copy Complaint</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CRIME MAP ── -->
+<section class="section" id="map">
+  <div class="container-wide">
+    <div class="sec-head">
+      <div class="sec-tag">Crime Statistics</div>
+      <h2 class="sec-title">🗺️ Cyber Crime Hotspot Map</h2>
+      <p class="sec-sub">India's most affected states. Click any state to see stats and safety tips.</p>
+    </div>
+    <div class="map-layout">
+      <div class="card map-card">
+        <svg id="indiaSvg" viewBox="0 0 600 650" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"></svg>
+      </div>
+      <div class="map-sidebar">
+        <div class="card map-legend">
+          <h4 class="card-sub-title">Risk Level</h4>
+          <div class="legend-item"><span class="leg-dot" style="background:#ff4d6d"></span>Very High</div>
+          <div class="legend-item"><span class="leg-dot" style="background:#ffb347"></span>High</div>
+          <div class="legend-item"><span class="leg-dot" style="background:#f5e642"></span>Moderate</div>
+          <div class="legend-item"><span class="leg-dot" style="background:#00cba9"></span>Lower</div>
+        </div>
+        <div class="card map-info" id="mapInfoBox">
+          <div class="map-placeholder">
+            <div style="font-size:2rem;margin-bottom:8px">🗺️</div>
+            <p>Click a state to see cybercrime statistics and tips.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h4 class="card-sub-title">🔴 Top 5 High-Risk States</h4>
+          <div id="topStateList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="nav-logo" style="margin-bottom:12px">
+          <div class="nav-logo-icon">🛡️</div>
+          <span class="nav-logo-text">Cyber<em>Shield</em></span>
+        </div>
+        <p style="font-size:.82rem;color:var(--fg2);line-height:1.65;max-width:220px" data-en="Empowering women to navigate the internet safely." data-ta="பெண்களை இணையத்தில் பாதுகாப்பாக வழிநடத்துகிறோம்.">Empowering women to navigate the internet safely.</p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Features</h4>
+        <a href="#scanner" class="footer-link">Message Scanner</a>
+        <a href="#links" class="footer-link">Link Checker</a>
+        <a href="#profile" class="footer-link">Fake Profile Detector</a>
+        <a href="#instagram" class="footer-link">IG Analyzer</a>
+        <a href="#vault" class="footer-link">Evidence Vault</a>
+      </div>
+      <div>
+        <h4 class="footer-heading">Resources</h4>
+        <a href="https://cybercrime.gov.in" target="_blank" class="footer-link">Cyber Crime Portal</a>
+        <a href="https://www.ncw.nic.in" target="_blank" class="footer-link">NCW India</a>
+        <a href="https://wcd.nic.in" target="_blank" class="footer-link">Ministry of WCD</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 CyberShield Scanner · Built for women's digital safety · Not a substitute for legal advice</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── CHATBOT ── -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">
+  <span id="fabIcon">🤖</span>
+  <span class="fab-txt">Safety AI</span>
+  <span class="fab-badge" id="fabBadge">1</span>
+</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head">
+    <div class="chat-av">🛡️</div>
+    <div>
+      <div class="chat-name">CyberShield AI</div>
+      <div class="chat-status"><span class="status-dot"></span>Always here</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="msg bot"><span class="bubble">👋 Hi! I'm your CyberShield AI. Ask me anything about online safety.</span></div>
+    <div class="quick-btns" id="quickBtns">
+      <button onclick="sendQ('What is phishing?')">What is phishing?</button>
+      <button onclick="sendQ('How to stay safe online?')">Stay safe online</button>
+      <button onclick="sendQ('Someone is blackmailing me')">I am being blackmailed</button>
+      <button onclick="sendQ('How to report cybercrime in India?')">Report cybercrime</button>
+    </div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatIn" class="chat-input" placeholder="Ask about cyber safety…" onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- Toast & Alerts -->
+<div class="toast" id="toast"></div>
+<div class="alert-stack" id="alertStack"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

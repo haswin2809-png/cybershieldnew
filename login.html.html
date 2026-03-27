@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CyberShield — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#060d1c;--ink2:#0c1a32;--ink3:#142140;
+  --teal:#00cba9;--teal2:#009e84;
+  --blue:#1a6bff;
+  --glass:rgba(255,255,255,.035);
+  --glass2:rgba(255,255,255,.06);
+  --rim:rgba(255,255,255,.07);
+  --rim2:rgba(0,203,169,.28);
+  --fg:#edf2ff;--fg2:#8b9bbf;--fg3:#3d4f6e;
+  --red:#ff4d6d;--red-bg:rgba(255,77,109,.1);
+  --r:14px;--tr:.2s cubic-bezier(.4,0,.2,1);
+}
+html,body{height:100%}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--ink);color:var(--fg);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px 16px;overflow:hidden;
+}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 700px 500px at 15% 25%,rgba(0,203,169,.055),transparent),
+    radial-gradient(ellipse 500px 600px at 85% 75%,rgba(26,107,255,.05),transparent);
+}
+.grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:52px 52px;
+}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.g1{width:360px;height:360px;background:rgba(0,203,169,.07);top:-100px;left:-80px}
+.g2{width:280px;height:280px;background:rgba(26,107,255,.07);bottom:-60px;right:-60px}
+.card{
+  position:relative;z-index:1;
+  display:flex;width:100%;max-width:900px;min-height:560px;
+  background:var(--glass);
+  border:1px solid var(--rim);border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(24px);
+}
+.left{
+  flex:1;padding:52px 48px;
+  background:linear-gradient(150deg,rgba(0,203,169,.06),rgba(26,107,255,.04));
+  border-right:1px solid var(--rim);
+  display:flex;flex-direction:column;gap:0;
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-bottom:auto}
+.logo-box{
+  width:36px;height:36px;border-radius:9px;
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.logo-name{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:var(--fg)}
+.hero-text{margin-top:auto;margin-bottom:40px}
+.hero-text h1{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:700;line-height:1.2;margin-bottom:14px}
+.hero-text h1 em{color:var(--teal);font-style:italic}
+.hero-text p{font-size:.88rem;color:var(--fg2);line-height:1.7;max-width:300px}
+.features{display:flex;flex-direction:column;gap:11px}
+.feat{display:flex;align-items:center;gap:11px;font-size:.83rem;color:var(--fg2)}
+.feat-ic{width:26px;height:26px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem}
+.t{background:rgba(0,203,169,.12);color:var(--teal)}
+.b{background:rgba(26,107,255,.12);color:#5b9bff}
+.p{background:rgba(255,77,109,.12);color:var(--red)}
+.right{width:400px;flex-shrink:0;padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.tabs{display:flex;background:var(--glass2);border:1px solid var(--rim);border-radius:10px;padding:3px;margin-bottom:30px}
+.t-btn{flex:1;padding:9px;border:none;border-radius:7px;background:transparent;color:var(--fg2);font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:all var(--tr)}
+.t-btn.on{background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--ink);box-shadow:0 3px 10px rgba(0,203,169,.3)}
+.ftitle{font-size:1.3rem;font-weight:700;margin-bottom:3px}
+.fsub{font-size:.8rem;color:var(--fg2);margin-bottom:24px}
+.f{margin-bottom:13px}
+.f label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:6px}
+.iw{position:relative}
+.iw input{width:100%;padding:11px 38px 11px 13px;background:var(--glass2);border:1.5px solid var(--rim);border-radius:10px;color:var(--fg);font-family:'Outfit',sans-serif;font-size:.86rem;outline:none;transition:all var(--tr)}
+.iw input::placeholder{color:var(--fg3)}
+.iw input:focus{border-color:var(--teal);background:rgba(0,203,169,.04);box-shadow:0 0 0 3px rgba(0,203,169,.08)}
+.iw input.bad{border-color:var(--red)}
+.ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--fg3);font-size:.8rem;pointer-events:none}
+.ptog{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--fg3);font-size:.73rem;font-weight:700;font-family:'Outfit',sans-serif;transition:color var(--tr);padding:2px 4px}
+.ptog:hover{color:var(--teal)}
+.ferr{display:none;font-size:.71rem;color:var(--red);margin-top:4px}
+.ferr.on{display:block}
+.sbar{display:none;margin-top:5px;gap:3px}
+.sbar.on{display:flex}
+.seg{flex:1;height:3px;border-radius:2px;background:var(--rim);transition:background .3s}
+.extras{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.rem{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--fg2);cursor:pointer}
+.rem input{accent-color:var(--teal);width:14px;height:14px}
+.fl{background:none;border:none;font-size:.78rem;font-weight:700;color:var(--teal);cursor:pointer;font-family:'Outfit',sans-serif;transition:opacity var(--tr)}
+.fl:hover{opacity:.7}
+.btn{width:100%;padding:13px;margin-bottom:0;background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--ink);border:none;border-radius:11px;font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all var(--tr);box-shadow:0 4px 16px rgba(0,203,169,.22);letter-spacing:.01em}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,203,169,.32)}
+.btn:active{transform:none}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.fn{font-size:.73rem;color:var(--fg3);text-align:center;margin-top:14px;line-height:1.5}
+.fn a{color:var(--teal);cursor:pointer;font-weight:600}
+#ws{display:none;text-align:center}
+.wring{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:800;margin:0 auto 16px;box-shadow:0 0 40px rgba(0,203,169,.35);animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.wname{font-size:1.3rem;font-weight:700;margin-bottom:5px}
+.wsub{font-size:.82rem;color:var(--fg2);margin-bottom:26px}
+.wbtn{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--ink);border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 6px 20px rgba(0,203,169,.28);transition:all var(--tr)}
+.wbtn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,203,169,.38)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(50px);padding:10px 20px;border-radius:999px;font-size:.8rem;font-weight:600;z-index:9999;opacity:0;transition:all .3s;pointer-events:none;backdrop-filter:blur(12px)}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.ok{background:rgba(0,203,169,.14);color:var(--teal);border:1px solid rgba(0,203,169,.28)}
+.toast.er{background:rgba(255,77,109,.14);color:var(--red);border:1px solid rgba(255,77,109,.28)}
+.fsec{animation:fu .28s ease}
+@keyframes fu{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* Firebase loading overlay */
+#fbLoading{position:fixed;inset:0;background:var(--ink);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:opacity .4s}
+#fbLoading.hide{opacity:0;pointer-events:none}
+.spin{width:36px;height:36px;border:3px solid var(--rim);border-top-color:var(--teal);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fb-note{font-size:.75rem;color:var(--fg3)}
+
+/* Config banner */
+#configBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(255,77,109,.12);border-bottom:1px solid rgba(255,77,109,.3);padding:12px 20px;text-align:center;font-size:.82rem;color:var(--red)}
+#configBanner a{color:var(--red);font-weight:700}
+
+@media(max-width:720px){
+  .left{display:none}
+  .right{width:100%;padding:36px 26px}
+  .card{min-height:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Firebase loading screen -->
+<div id="fbLoading">
+  <div class="spin"></div>
+  <div class="fb-note">Connecting to CyberShield...</div>
+</div>
+
+<!-- Config missing banner -->
+<div id="configBanner">
+  ⚠️ Firebase not configured yet. <a href="#" onclick="showConfigHelp()">How to fix this →</a>
+</div>
+
+<div class="bg"><div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div></div>
+
+<div class="card">
+  <!-- Left -->
+  <div class="left">
+    <a href="#" class="logo"><div class="logo-box">🛡️</div><span class="logo-name">CyberShield</span></a>
+    <div class="hero-text">
+      <h1>Stay safe.<br/>Stay <em>ahead.</em></h1>
+      <p>AI-powered cyber safety tools built to protect women from online threats and harassment.</p>
+    </div>
+    <div class="features">
+      <div class="feat"><div class="feat-ic t">🔍</div>AI threat scanner & link checker</div>
+      <div class="feat"><div class="feat-ic b">📸</div>Instagram profile analyzer</div>
+      <div class="feat"><div class="feat-ic p">🗃️</div>Private one-tap evidence vault</div>
+      <div class="feat"><div class="feat-ic t">🚨</div>Emergency help & complaint tools</div>
+    </div>
+  </div>
+
+  <!-- Right -->
+  <div class="right">
+    <!-- Welcome screen after login -->
+    <div id="ws">
+      <div class="wring" id="wring">✓</div>
+      <div class="wname" id="wname">Welcome back!</div>
+      <div class="wsub" id="wsub">You're signed in.</div>
+      <a href="index.html" class="wbtn">Enter CyberShield →</a>
+    </div>
+
+    <!-- Forms -->
+    <div id="af">
+      <div class="tabs">
+        <button class="t-btn on" id="tl" onclick="sw('login')">Sign In</button>
+        <button class="t-btn" id="tr" onclick="sw('register')">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="lf" class="fsec">
+        <div class="ftitle">Welcome back</div>
+        <div class="fsub">Sign in to your account</div>
+        <div class="f">
+          <label>Email</label>
+          <div class="iw">
+            <input type="email" id="li" placeholder="your@email.com" autocomplete="email"/>
+            <span class="ico">✉</span>
+          </div>
+          <div class="ferr" id="lie">Please enter your email.</div>
+        </div>
+        <div class="f">
+          <label>Password</label>
+          <div class="iw">
+            <input type="password" id="lp" placeholder="••••••••" autocomplete="current-password"/>
+            <button class="ptog" onclick="tp('lp',this)" type="button">Show</button>
+          </div>
+          <div class="ferr" id="lpe">Invalid credentials.</div>
+        </div>
+        <div class="extras">
+          <label class="rem"><input type="checkbox" id="rem"/> Remember me</label>
+          <button class="fl" onclick="forgot()">Forgot password?</button>
+        </div>
+        <button class="btn" id="loginBtn" onclick="doLogin()">Sign In</button>
+        <div class="fn">No account? <a onclick="sw('register')">Register free</a></div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="rf" class="fsec" style="display:none">
+        <div class="ftitle">Create account</div>
+        <div class="fsub">Free, private &amp; secure</div>
+        <div class="f">
+          <label>Full Name</label>
+          <div class="iw"><input type="text" id="rn" placeholder="Your full name"/><span class="ico">✦</span></div>
+          <div class="ferr" id="rne">Please enter your name.</div>
+        </div>
+        <div class="f">
+          <label>Username</label>
+          <div class="iw"><input type="text" id="ru" placeholder="e.g. priya_s (letters, numbers, _)"/><span class="ico">@</span></div>
+          <div class="ferr" id="rue">Min. 3 chars — letters, numbers, _ only.</div>
+        </div>
+        <div class="f">
+          <label>Email</label>
+          <div class="iw"><input type="email" id="re" placeholder="your@email.com"/><span class="ico">✉</span></div>
+          <div class="ferr" id="ree">Enter a valid email.</div>
+        </div>
+        <div class="f">
+          <label>Password</label>
+          <div class="iw">
+            <input type="password" id="rp" placeholder="Min. 6 characters" oninput="str(this.value)" autocomplete="new-password"/>
+            <button class="ptog" onclick="tp('rp',this)" type="button">Show</button>
+          </div>
+          <div class="sbar" id="sb">
+            <div class="seg" id="s1"></div><div class="seg" id="s2"></div>
+            <div class="seg" id="s3"></div><div class="seg" id="s4"></div>
+          </div>
+          <div class="ferr" id="rpe">Min. 6 characters required.</div>
+        </div>
+        <div class="f">
+          <label>Confirm Password</label>
+          <div class="iw"><input type="password" id="rp2" placeholder="Repeat password" autocomplete="new-password"/><span class="ico">🔒</span></div>
+          <div class="ferr" id="rp2e">Passwords don't match.</div>
+        </div>
+        <button class="btn" id="regBtn" onclick="doReg()">Create Account</button>
+        <div class="fn">Have an account? <a onclick="sw('login')">Sign in</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================
+     🔥 FIREBASE CONFIG
+     Replace the values below with YOUR project's config.
+     Get it from: Firebase Console → Project Settings → Your apps
+============================================================ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ────────────────────────────────────────────────
+// 🔴 PASTE YOUR FIREBASE CONFIG HERE 🔴
+// ────────────────────────────────────────────────
+// Import the functions you need from the SDKs you need
+
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCuu5wFe8lJMnlDcZLfv49eItOmBVo3Ugs",
+  authDomain: "cybershield-3af21.firebaseapp.com",
+  projectId: "cybershield-3af21",
+  storageBucket: "cybershield-3af21.firebasestorage.app",
+  messagingSenderId: "19438526556",
+  appId: "1:19438526556:web:97a3f6a1386c8f33f98699",
+  measurementId: "G-MWMR0TQYCR"
+};
+
+// Initialize Firebase
+// ────────────────────────────────────────────────
+
+// Check if config was filled in
+const isConfigured = !Object.values(firebaseConfig).some(v => v.includes('PASTE_YOUR'));
+
+let app, auth, db;
+
+if (!isConfigured) {
+  document.getElementById('configBanner').style.display = 'block';
+  document.getElementById('fbLoading').classList.add('hide');
+} else {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+
+  // Check if user already logged in
+  onAuthStateChanged(auth, async (user) => {
+    document.getElementById('fbLoading').classList.add('hide');
+    if (user) {
+      const snap = await getDoc(doc(db, 'users', user.uid));
+      const profile = snap.exists() ? snap.data() : { name: user.email, username: user.email };
+      showWelcome(profile);
+    }
+  });
+}
+
+// ── Helpers ──
+function sw(t) {
+  document.getElementById('lf').style.display = t === 'login' ? 'block' : 'none';
+  document.getElementById('rf').style.display = t === 'register' ? 'block' : 'none';
+  document.getElementById('tl').classList.toggle('on', t === 'login');
+  document.getElementById('tr').classList.toggle('on', t === 'register');
+}
+window.sw = sw;
+
+function toast(m, t = 'ok') {
+  const e = document.getElementById('toast');
+  e.textContent = m; e.className = 'toast on ' + t;
+  setTimeout(() => e.className = 'toast', 2800);
+}
+
+function tp(id, b) {
+  const i = document.getElementById(id);
+  i.type = i.type === 'password' ? 'text' : 'password';
+  b.textContent = i.type === 'password' ? 'Show' : 'Hide';
+}
+window.tp = tp;
+
+function str(v) {
+  const sb = document.getElementById('sb'); if (!v) { sb.classList.remove('on'); return; } sb.classList.add('on');
+  let sc = 0; if (v.length >= 6) sc++; if (v.length >= 10) sc++; if (/[A-Z]/.test(v) && /[0-9]/.test(v)) sc++; if (/[^A-Za-z0-9]/.test(v)) sc++;
+  const c = ['#ff4d6d', '#ffb347', '#00cba9', '#00cba9'];
+  for (let i = 1; i <= 4; i++) document.getElementById('s' + i).style.background = i <= sc ? c[sc - 1] : 'var(--rim)';
+}
+window.str = str;
+
+function se(id, m) { const e = document.getElementById(id); e.textContent = m; e.classList.add('on'); }
+function ce(id) { document.getElementById(id).classList.remove('on'); }
+
+function setLoading(btnId, loading) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = loading;
+  btn.textContent = loading ? 'Please wait...' : (btnId === 'loginBtn' ? 'Sign In' : 'Create Account');
+}
+
+function showWelcome(profile) {
+  document.getElementById('af').style.display = 'none';
+  const ws = document.getElementById('ws'); ws.style.display = 'block';
+  document.getElementById('wring').textContent = (profile.name || 'U').charAt(0).toUpperCase();
+  document.getElementById('wname').textContent = 'Hey, ' + (profile.name || '').split(' ')[0] + '!';
+  document.getElementById('wsub').textContent = 'Signed in as @' + (profile.username || profile.email);
+  // Save session for main site to use
+  sessionStorage.setItem('cs_session', JSON.stringify({ name: profile.name, username: profile.username, email: profile.email }));
+  localStorage.setItem('cs_session', JSON.stringify({ name: profile.name, username: profile.username, email: profile.email }));
+}
+
+// ── Register ──
+async function doReg() {
+  if (!isConfigured) { toast('Firebase not configured yet.', 'er'); return; }
+  const n = document.getElementById('rn').value.trim(),
+    u = document.getElementById('ru').value.trim(),
+    e = document.getElementById('re').value.trim(),
+    p = document.getElementById('rp').value,
+    p2 = document.getElementById('rp2').value;
+  ['rne', 'rue', 'ree', 'rpe', 'rp2e'].forEach(ce); let ok = true;
+  if (!n) { se('rne', 'Please enter your name.'); ok = false; }
+  if (!u || u.length < 3 || !/^[a-zA-Z0-9_]+$/.test(u)) { se('rue', 'Min. 3 chars — letters, numbers, _ only.'); ok = false; }
+  if (!e || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { se('ree', 'Enter a valid email.'); ok = false; }
+  if (!p || p.length < 6) { se('rpe', 'Min. 6 characters required.'); ok = false; }
+  if (p !== p2) { se('rp2e', "Passwords don't match."); ok = false; }
+  if (!ok) return;
+
+  setLoading('regBtn', true);
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, e, p);
+    // Save extra profile info (name, username) to Firestore
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      name: n, username: u, email: e, createdAt: new Date().toISOString()
+    });
+    toast('Account created! Welcome 🎉', 'ok');
+    setTimeout(() => showWelcome({ name: n, username: u, email: e }), 500);
+  } catch (err) {
+    setLoading('regBtn', false);
+    if (err.code === 'auth/email-already-in-use') se('ree', 'Email already registered.');
+    else if (err.code === 'auth/weak-password') se('rpe', 'Password too weak.');
+    else { toast('Error: ' + err.message, 'er'); }
+  }
+}
+window.doReg = doReg;
+
+// ── Login ──
+async function doLogin() {
+  if (!isConfigured) { toast('Firebase not configured yet.', 'er'); return; }
+  const id = document.getElementById('li').value.trim(),
+    p = document.getElementById('lp').value;
+  ce('lie'); ce('lpe');
+  if (!id) { se('lie', 'Please enter your email.'); return; }
+  if (!p) { se('lpe', 'Please enter your password.'); return; }
+
+  setLoading('loginBtn', true);
+  try {
+    const persistence = document.getElementById('rem').checked ? browserLocalPersistence : browserSessionPersistence;
+    await setPersistence(auth, persistence);
+    const cred = await signInWithEmailAndPassword(auth, id, p);
+    const snap = await getDoc(doc(db, 'users', cred.user.uid));
+    const profile = snap.exists() ? snap.data() : { name: cred.user.email, username: cred.user.email, email: cred.user.email };
+    toast('Welcome back! 👋', 'ok');
+    setTimeout(() => showWelcome(profile), 400);
+  } catch (err) {
+    setLoading('loginBtn', false);
+    if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+      se('lpe', 'Invalid email or password.');
+      toast('Login failed.', 'er');
+    } else if (err.code === 'auth/too-many-requests') {
+      se('lpe', 'Too many attempts. Try again later.');
+    } else {
+      toast('Error: ' + err.message, 'er');
+    }
+  }
+}
+window.doLogin = doLogin;
+
+// ── Forgot Password ──
+async function forgot() {
+  if (!isConfigured) { toast('Firebase not configured yet.', 'er'); return; }
+  const id = document.getElementById('li').value.trim();
+  if (!id) { toast('Enter your email first.', 'er'); return; }
+  try {
+    await sendPasswordResetEmail(auth, id);
+    toast('Password reset email sent! Check your inbox.', 'ok');
+  } catch (err) {
+    toast('No account found with that email.', 'er');
+  }
+}
+window.forgot = forgot;
+
+// ── Config help ──
+window.showConfigHelp = function () {
+  alert('Steps to fix:\n1. Go to console.firebase.google.com\n2. Open your project → Project Settings\n3. Scroll to "Your apps" → copy the firebaseConfig\n4. Paste it in login_html.html where it says PASTE_YOUR_..._HERE\n5. Save and reload!');
+};
+
+// Enter key support
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const loginVisible = document.getElementById('lf').style.display !== 'none';
+    if (loginVisible) doLogin(); else doReg();
+  }
+});
+
+// Hide loading if Firebase not set up
+setTimeout(() => {
+  if (!isConfigured) document.getElementById('fbLoading').classList.add('hide');
+}, 500);
+</script>
+</body>
+</html>
